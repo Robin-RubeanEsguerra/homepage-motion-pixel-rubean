@@ -1,0 +1,184 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: bisque;
+  font-family: "Work Sans", "Montserrat", sans-serif;
+}
+
+.navbar {
+  background-color: white;
+  font-family: "Montserrat", sans-serif;
+  padding: 0px;
+  margin: 0px;
+}
+
+.navbar-container {
+  min-height: 43px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.navbar-toggler {
+  border: none;
+  background-color: transparent;
+  padding: 0px;
+  margin: 0px;
+}
+
+.navbar-details i {
+  font-size: 20px;
+}
+
+.navbar-brand {
+  font-size: 30px;
+}
+
+.navbar-brand span {
+  font-size: 16px;
+}
+
+.dealer-logo {
+  width: 26px;
+  height: 23px;
+}
+
+.bi-list {
+  font-size: 30px;
+}
+.navbar-collapse {
+  margin: 0px;
+}
+
+.hero-tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Work Sans", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: white;
+  font-style: Bold;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar {
+    position: relative;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background-color: #fff;
+  }
+}
+
+.hero-landing {
+  background-image: url("../assets/images/hero-background-mobile.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 375px;
+  background-position: center 40%;
+}
+
+.hero-buttons .btn {
+  border-radius: 4px;
+  color: white;
+  font-family: "Work Sans", sans-serif;
+  height: 55px;
+  font-size: 14px;
+  font-weight: 600;
+
+  padding: 0px;
+  margin: 0px;
+}
+
+.shop {
+  background-color: #eb1024;
+}
+
+.specials {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-container .bi-search {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.search-input {
+  padding-left: 40px;
+  height: 55px;
+}
+
+/* Mobile */
+@media (min-width: 430px) {
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .hero-landing {
+    background-image: url("../assets/images/hero-background-tablet.png");
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .navbar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar-container {
+    min-height: 125px;
+    align-items: center;
+  }
+
+  .navbar-button-container {
+    width: 100%;
+    height: 43px;
+    background: #282828;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .bi-list {
+    font-size: 22px;
+    color: white;
+  }
+  
+  .navbar-collapse{
+    background: #282828;
+  }
+
+  .nav-link{
+    color: white;
+  }
+
+  .nav-item.active{
+    color: white;
+  }
+}
+/* Desktop */
+@media (min-width: 992px) {
+}
