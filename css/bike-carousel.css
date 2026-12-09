@@ -1,0 +1,140 @@
+:root {
+  /* Mobile */
+  --mobile-padding: 24px;
+
+  /* Tablet */
+  --tablet-padding: 50px;
+
+  /* Desktop */
+  --desktop-padding: 130px;
+}
+
+.featured-vehicles-section{
+    height: 567px;
+    padding:var(--mobile-padding);
+    padding-top:32px;
+    margin-bottom: 32px;
+}
+
+.featured-vehicles-section h3{
+    text-align: center;
+    font-weight: 600;
+    font-size: 24px;
+    padding-bottom:24px;
+}
+
+.featured-motorcycle-details h5{
+font-weight: 500;
+font-style: Medium;
+font-size: 16px;
+text-align: center;
+
+}
+.featured-motorcycle-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.featured-motorcycle-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.featured-motorcycle-card img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+.featured-motorcycle-details {
+  padding: 15px;
+  text-align: center;
+  font-size:17px;
+}
+
+.featured-motorcycle-details h5 {
+  margin-bottom: 5px;
+}
+
+.featured-motorcycle-details p {
+  margin-bottom: 3px;
+}
+
+.view-details-btn{
+    border-radius: 30px;
+    border: 1px black solid;
+    padding:3px 6px;
+}
+#featuredMotorcycleCarousel {
+  padding-bottom: 35px;
+}
+
+#featuredMotorcycleCarousel .carousel-indicators {
+  bottom: 0;
+  margin-bottom: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+#featuredMotorcycleCarousel .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: #bdbdbd;
+  opacity: 1;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+#featuredMotorcycleCarousel .carousel-indicators button.active {
+  background-color: #222;
+  transform: scale(1.3);
+}
+
+
+/* Desktop: 3 items */
+@media (min-width: 1024px) {
+  .featured-motorcycle-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap:30px;
+  }
+
+ 
+  .featured-vehicles-section{
+     height: 578px ;
+    padding:var(--tablet-padding);
+    padding-top:32px;
+    margin-bottom: 32px;
+  }
+
+  .featured-vehicles-section h3{
+    font-size: 34px;
+    padding-bottom:40px;
+}
+}
+
+/* Large desktop: 4 items */
+@media (min-width: 1920px) {
+  .featured-motorcycle-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap:70px
+  }
+
+ .featured-vehicles-section .container {
+    max-width: 1800px;
+  }
+
+  .featured-vehicles-section{
+     height: 665px ;
+    padding:var(--desktop-padding);
+    padding-top:64px;
+    margin-bottom: 64px;
+  }
+
+  .featured-vehicles-section h3{
+    font-size: 42px;
+    padding-bottom:40px;
+}
+}

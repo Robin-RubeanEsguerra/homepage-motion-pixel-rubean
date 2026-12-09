@@ -27,20 +27,43 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
 
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-xxl">
       <div class="navbar-container">
-        <div class="navbar-button-container d-md-none">
-          <button class="navbar-toggler border-0" type="button">
+        <!-- Mobile Nav button -->
+        <div class="navbar-button-container navbar-mobile-btn">
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
             <i class="bi bi-list"></i>
           </button>
         </div>
 
-        <div class="navbar-brand d-flex align-items-center column-gap-2">
+        <div class="navbar-brand d-flex align-items-center">
           <img
             src="assets/images/logo.png"
             alt="Dealer Logo"
@@ -49,15 +72,57 @@
           <span>Dealer Logo</span>
         </div>
 
-        <div class="navbar-details d-flex align-items-center column-gap-2">
-          <i class="bi bi-geo-alt-fill"></i>
-          <i class="bi bi-telephone-fill"></i>
-          <i class="bi bi-search"></i>
+        <!-- Navbar contacs and socials -->
+        <div class="navbar-details-container">
+          <div
+            class="navbar-details d-flex align-items-center justify-content-end column-gap-3"
+          >
+            <i class="bi bi-geo-alt-fill"></i>
+            <span class="navbar-details-item navbar-location"
+              >17979 NE Glisan St, Portland, OR 97230</span
+            >
+            <span class="navbar-details-item"> | </span>
+            <i class="bi bi-telephone-fill navbar-details-item-hide"></i>
+            <span class="navbar-telephone navbar-details-item"
+              >503.000.000</span
+            >
+
+            <div>
+              <i class="bi bi-search navbar-details-item-hide"></i>
+            </div>
+          </div>
+          <hr class="my-2 border-dark navbar-details-item" />
+          <div class="justify-content-end navbar-details-item">
+            <div
+              class="d-flex align-items-center justify-content-end column-gap-3"
+            >
+              <div class="navbar-social column-gap-3 d-flex">
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram"></i>
+                <i class="bi bi-youtube"></i>
+              </div>
+
+              <button class="btn btn-event column-gap-3">
+                <i class="bi bi-calendar"></i>
+                <span>EVENTS</span>
+              </button>
+
+              <span class="navbar-value">
+                <i class="bi bi-repeat"></i>
+                VALUE YOUR TRADE
+              </span>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Navbar Links -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
-          <li class="nav-item active">HOME</li>
+          <li class="nav-item active home-text">HOME</li>
+          <li class="nav-item active home-icon">
+            <i class="bi bi-house-door-fill"></i>
+          </li>
           <li class="nav-item">
             <a class="nav-link" href="#">AMAZING DEALS</a>
           </li>
@@ -68,8 +133,9 @@
           <li class="nav-item"><a class="nav-link" href="#">ABOUT US</a></li>
         </ul>
       </div>
+
       <!-- Tablet Nav button -->
-      <div class="navbar-button-container d-none d-md-flex">
+      <div class="navbar-button-container navbar-tablet-btn">
         <button
           class="navbar-toggler border-0"
           type="button"
@@ -86,32 +152,36 @@
 
     <div class="hero-landing">
       <div class="">
-        <div class="hero-tagline">
-          <div>Welcome to</div>
-          <div>Triumph of Anytown</div>
+        <div class="hero-tagline-container">
+          <div class="hero-tagline">
+            <div>Welcome to&nbsp;</div>
+            <div>Triumph of Anytown</div>
+          </div>
+          <div class="subtext d-none">
+            <div>LIVE THE PASSION. TAKE THE RIDE.</div>
+          </div>
         </div>
-
-        <div class="hero-buttons row g-0">
+        <div class="hero-buttons row g-0 gx-2 gy-3">
           <div class="col-6">
-            <button class="btn shop w-100">Shop New</button>
+            <button class="btn shop w-100">SHOP NEW</button>
           </div>
 
           <div class="col-6">
-            <button class="btn specials w-100">Shop-preowned</button>
+            <button class="btn specials w-100">SHOP PRE-OWNED</button>
           </div>
 
           <div class="col-12">
-            <button class="btn specials w-100">Specials</button>
+            <button class="btn specials w-100">SPECIALS</button>
           </div>
 
-          <div class="col-12">
+          <div class="col-12 hero-buttons-search">
             <div class="row g-0 justify-content-center">
-              <div class="col-md-6">
+              <div class="">
                 <div class="search-container">
                   <i class="bi bi-search"></i>
                   <input
                     type="text"
-                    class="form-control search-input rounded-0"
+                    class="form-control search-input w-100 rounded-0"
                     placeholder="SEARCH RIDES"
                   />
                 </div>
@@ -121,5 +191,118 @@
         </div>
       </div>
     </div>
+
+    <div class="hero-motors"></div>
+
+    <!-- Motorcycles -->
+    <div class="motorcycle-container" id="motorcycle-container"></div>
+
+    <div class="hero-blank"></div>
+
+    <!-- Promotions and Events -->
+    <section class="promotion-events-container">
+      <div class="promotion-events">
+        <div class="promotion-content">
+          <span>VIEW CURRENT PROMOTIONS AND EVENTS </span>
+
+          <div class="accordion" id="accordionExample">
+            <!-- Promotions -->
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="false"
+                  aria-controls="collapseOne"
+                >
+                  PROMOTIONS
+                </button>
+              </h2>
+
+              <div
+                id="collapseOne"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  <ul>
+                    <li>Promotion 1</li>
+                    <li>Promotion 2</li>
+                    <li>Promotion 3</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Events -->
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo"
+                  aria-expanded="false"
+                  aria-controls="collapseTwo"
+                >
+                  EVENTS
+                </button>
+              </h2>
+
+              <div
+                id="collapseTwo"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  <ul>
+                    <li>Event 1</li>
+                    <li>Event 2</li>
+                    <li>Event 3</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="promotion-image d-none">
+          <img src="./assets/images/promotion-side-img.png" alt="Promotions" />
+        </div>
+      </div>
+    </section>
+
+    <div class="test-parts-container">
+      <div class="stripes test-red">
+        TEST RIDE
+        <i class="fa-solid fa-motorcycle"></i>
+      </div>
+      <div class="stripes parts-accessories">
+        PARTS & ACCESSORIES<i class="fa-solid fa-gears"></i>
+      </div>
+    </div>
+
+    <!-- Feature carousel -->
+
+    <!-- Featured Vehicles -->
+    <section class="featured-vehicles-section">
+      <h3>FEATURED VEHICLES</h3>
+      <div class="container">
+        <div id="featuredMotorcycleCarousel" class="carousel slide">
+          <!-- Carousel Indicators -->
+          <div
+            class="carousel-indicators"
+            id="featured-motorcycle-indicators"
+          ></div>
+
+          <!-- Carousel Items -->
+          <div class="carousel-inner" id="featured-motorcycle-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/script.js"></script>
   </body>
 </html>

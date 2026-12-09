@@ -1,0 +1,77 @@
+
+#motorcycle-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background-color: white;
+  padding: var(--mobile-padding);
+  overflow: hidden;
+}
+
+.motorcycle-card {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.motorcycle-card img {
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  transform: scale(1.3);
+}
+
+.motorcycle-card h6 {
+  font-size: 21px;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 5px;
+}
+
+.motorcycle-card a {
+  text-align: center;
+  color: black;
+  font-size: 16px;
+}
+
+/* Tablet */
+@media (min-width: 1024px) {
+  #motorcycle-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: var(--tablet-padding);
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .motorcycle-card {
+    height: 200px;
+  }
+
+  .motorcycle-card img {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1920px) {
+  #motorcycle-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding: var(--desktop-padding);
+    padding-top: 50px;
+    padding-bottom: 100px;
+  }
+
+  .motorcycle-card {
+    width: 100%;
+  }
+
+  .motorcycle-card img {
+    width: 100%;
+    height: 250px;
+  }
+}

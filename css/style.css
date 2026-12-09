@@ -1,15 +1,40 @@
+@import url("./accordion.css");
+@import url("./motorcycle.css");
+@import url("./test-and-parts.css");
+@import url("./bike-carousel.css");
+
+
+:root {
+  /* Mobile */
+  --mobile-padding:  24px;
+
+  /* Tablet */
+  --tablet-padding: 50px;
+
+  /* Desktop */
+  --desktop-padding: 130px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #000 !important;
+  opacity: 1 !important;
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: bisque;
+  background-color: rgb(255, 255, 255);
   font-family: "Work Sans", "Montserrat", sans-serif;
+  font-weight: 400;
 }
 
 .navbar {
   background-color: white;
   font-family: "Montserrat", sans-serif;
-  padding: 0px;
-  margin: 0px;
+  padding: 0;
+  margin: 0;
+  position: relative;
 }
 
 .navbar-container {
@@ -19,21 +44,31 @@ body {
   justify-content: space-between;
   width: 100%;
   align-items: center;
+  padding-left: var(--mobile-padding);
+  padding-right: var(--mobile-padding);
 }
 
 .navbar-toggler {
   border: none;
   background-color: transparent;
-  padding: 0px;
-  margin: 0px;
+  padding: 0;
+  margin: 0;
 }
 
 .navbar-details i {
   font-size: 20px;
 }
 
+.navbar-details-item {
+  display: none;
+}
+
+.navbar-tablet-btn {
+  display: none;
+}
+
 .navbar-brand {
-  font-size: 30px;
+  gap: 10px;
 }
 
 .navbar-brand span {
@@ -48,8 +83,21 @@ body {
 .bi-list {
   font-size: 30px;
 }
+
 .navbar-collapse {
-  margin: 0px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: #fff;
+  margin: 0;
+  padding-left: var(--mobile-padding);
+  padding-right: var(--mobile-padding);
+}
+
+.home-icon {
+  display: none;
 }
 
 .hero-tagline {
@@ -61,36 +109,20 @@ body {
   font-size: 30px;
   font-weight: 700;
   color: white;
-  font-style: Bold;
   line-height: 100%;
-  letter-spacing: 0%;
   text-align: center;
   padding-top: 30px;
   padding-bottom: 30px;
 }
 
-@media (max-width: 991.98px) {
-  .navbar {
-    position: relative;
-  }
-
-  .navbar-collapse {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 1030;
-    background-color: #fff;
-  }
-}
-
 .hero-landing {
   background-image: url("../assets/images/hero-background-mobile.png");
   background-size: cover;
-  background-position: center;
+  background-position: center 40%;
   background-repeat: no-repeat;
   height: 375px;
-  background-position: center 40%;
+  padding-left: var(--mobile-padding);
+  padding-right: var(--mobile-padding);
 }
 
 .hero-buttons .btn {
@@ -99,18 +131,26 @@ body {
   font-family: "Work Sans", sans-serif;
   height: 55px;
   font-size: 14px;
-  font-weight: 600;
-
-  padding: 0px;
-  margin: 0px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
 }
 
 .shop {
   background-color: #eb1024;
 }
 
+.shop:hover {
+  background-color: #a50c19;
+}
+
 .specials {
   background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.specials:hover {
+  background-color: rgba(194, 194, 194, 0.3);
   color: white;
 }
 
@@ -120,37 +160,91 @@ body {
 
 .search-container .bi-search {
   position: absolute;
-  left: 12px;
+  left: 24px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
 }
 
 .search-input {
-  padding-left: 40px;
+  padding-left: 52px;
   height: 55px;
 }
 
-/* Mobile */
-@media (min-width: 430px) {
+.navbar-expand-xxl .navbar-collapse {
+  display: none !important;
+}
+
+.navbar-expand-xxl .navbar-collapse.show {
+  display: block !important;
+}
+
+.navbar-expand-xxl .navbar-toggler {
+  display: block;
+}
+
+.hero-motors {
+  background-image: url("../assets/images/hero-background-2.png");
+  height: 218px;
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+.hero-blank {
+  background-image: url(../assets/images/hero-blank-mobile.png);
+  min-height: 140px;
+  height: auto;
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+}
+
+.promotion-events {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url(../assets/images/promotion-mobile.jpg);
+  height: 320px;
+  max-height: 400px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: var(--mobile-padding);
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.promotion-content {
+  width: 200px;
+}
+
+.promotion-events div span {
+  font-family: "Teko", sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  color: white;
+  line-height: 0.9;
 }
 
 /* Tablet */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-landing {
     background-image: url("../assets/images/hero-background-tablet.png");
+    padding-left: var(--tablet-padding);
+    padding-right: var(--tablet-padding);
   }
-}
 
-@media (min-width: 768px) and (max-width: 991.98px) {
   .navbar {
     display: flex;
     flex-direction: column;
   }
 
   .navbar-container {
-    min-height: 125px;
+    height: 125px;
     align-items: center;
+    padding-left: var(--tablet-padding);
+    padding-right: var(--tablet-padding);
   }
 
   .navbar-button-container {
@@ -160,25 +254,311 @@ body {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    padding-left: var(--tablet-padding);
+    padding-right: var(--tablet-padding);
+  }
+
+  .navbar-mobile-btn {
+    display: none;
+  }
+
+  .navbar-tablet-btn {
+    display: flex;
+  }
+
+  .navbar-brand span {
+    font-size: 40px;
+  }
+
+  .dealer-logo {
+    width: 50px;
+    height: 46px;
   }
 
   .bi-list {
     font-size: 22px;
     color: white;
   }
-  
-  .navbar-collapse{
+
+  .navbar-collapse {
     background: #282828;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
-  .nav-link{
+  .nav-link {
     color: white;
   }
 
-  .nav-item.active{
+  .nav-item.active {
     color: white;
+  }
+
+  .navbar-details-container {
+    width: 542px;
+    display: flex;
+    flex-direction: column;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .navbar-details-item {
+    display: flex;
+  }
+
+  .navbar-details-item-hide {
+    display: none;
+  }
+
+  .navbar-location {
+    font-size: 14px;
+  }
+
+  .navbar-telephone {
+    color: #df203a;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .btn-event {
+    border-radius: 0;
+    padding: 0;
+    background-color: #2e4d9e;
+    font-weight: 600;
+    color: white;
+    gap: 5px;
+    height: 34px;
+    width: 97px;
+  }
+
+  .navbar-value {
+    color: #df203a;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .navbar-value i {
+    font-size: 24px;
+  }
+
+  .navbar-social .bi {
+    font-size: 26px;
+  }
+
+  .hero-tagline-container {
+    gap: 50px;
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
+
+  .hero-tagline {
+    font-size: 40px;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .hero-buttons-search {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero-buttons > div:nth-child(1),
+  .hero-buttons > div:nth-child(2),
+  .hero-buttons > div:nth-child(3) {
+    grid-row: 2;
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero-buttons .btn {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .hero-motors {
+    display: none;
+  }
+
+  .hero-blank {
+    background-image: url(../assets/images/hero-blank-tablet.png);
+    min-height: 332px;
+  }
+
+  .promotion-events-container {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .promotion-events {
+    background-image: url(../assets/images/promotion-banner.png);
+    height: 300px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    overflow: none;
+    padding: var(--tablet-padding);
+  }
+
+.promotion-content {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+  .promotion-image {
+    display: block !important;
+    position: absolute;
+    z-index: 1;
+    right: 3%;
+    top: -13%;
+  }
+
+  .promotion-image img {
+    width: 500px;
+    height: auto;
+    object-fit: contain;
+    display: block !important;
   }
 }
+
 /* Desktop */
-@media (min-width: 992px) {
+@media (min-width: 1920px) {
+  .navbar-container {
+    padding-left: var(--desktop-padding);
+    padding-right: var(--desktop-padding);
+  }
+
+  .navbar-brand {
+    gap: 30px;
+  }
+
+  .navbar-brand span {
+    font-size: 40px;
+    font-weight: 500;
+  }
+
+  .dealer-logo {
+    width: 85px;
+    height: 85px;
+  }
+
+  .navbar-tablet-btn {
+    display: none;
+  }
+
+  .navbar-expand-xxl .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+
+  .navbar-expand-xxl .navbar-toggler {
+    display: none !important;
+  }
+
+  .hero-landing {
+    background-image: url("../assets/images/hero-background-desktop.png");
+    height: 579px;
+    padding: var(--desktop-padding);
+  }
+
+  .navbar-collapse {
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    padding-top: 32px;
+  }
+
+  .navbar-nav {
+    display: flex;
+    align-items: center;
+    height: 48px;
+  }
+
+  .nav-item {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 0 20px;
+    color: white !important;
+  }
+
+  .nav-item .nav-link {
+    color: white !important;
+  }
+
+  .nav-item.active {
+    background-color: #eb1024;
+  }
+
+  .nav-item.active .nav-link {
+    color: white !important;
+  }
+
+  .nav-item:not(.home-icon) {
+    border-left: 1px solid white;
+    border-right: 1px solid white;
+  }
+
+  .home-icon {
+    display: flex;
+    font-size: 24px;
+    height: 100%;
+    align-items: center;
+  }
+
+  .home-text {
+    display: none;
+  }
+
+  .hero-tagline-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 30px;
+  }
+
+  .hero-tagline {
+    font-size: 60px;
+  }
+
+  .subtext {
+    text-align: center;
+    justify-content: center;
+    display: flex !important;
+    color: white;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 100%;
+  }
+
+  .hero-buttons .btn {
+    height: 65px;
+  }
+
+  .hero-blank {
+    background-image: url(../assets/images/hero-blank-desktop.png);
+    min-height: 620px;
+  }
+
+  .promotion-content {
+    padding-left: 400px;
+  }
+
+
+    .promotion-image {
+    right: 20%;
+  }
 }

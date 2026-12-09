@@ -1,0 +1,43 @@
+.test-parts-container {
+  color: white;
+  display: grid;
+  font-size: 32px;
+  font-family: "Teko", sans-serif;
+  font-weight: 600;
+}
+.stripes {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.test-red {
+  background-image: url("../assets/images/test-ride-red.png");
+}
+
+.parts-accessories {
+  background-image: url("../assets/images/parts-and-accessories-black.png");
+}
+
+@media (min-width: 1024px) {
+  .test-parts-container {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 40px;
+  }
+
+  .stripes {
+    height: 214px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .test-parts-container {
+    font-size: 55px;
+  }
+
+  .stripes {
+    height: 300px;
+  }
+}
