@@ -297,12 +297,4 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMotorcycleCarousel();
     }, 150);
   });
-
-  const map = L.map("map").setView([15.486, 120.973], 13);
-
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors",
-  }).addTo(map);
-
-  L.marker([15.486, 120.973]).addTo(map).bindPopup("My Location").openPopup();
 });
