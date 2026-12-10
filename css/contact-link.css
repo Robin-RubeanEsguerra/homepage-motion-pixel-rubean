@@ -1,0 +1,177 @@
+.contacts-container,
+.quick-link-container {
+  background-color: var(--pixel-grey);
+  padding: var(--mobile-padding);
+  color: white;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  font-weight: 500;
+  gap: 30px;
+}
+
+.quick-link-container {
+  background-color: white;
+  color: #333333;
+}
+
+.contacts-info,
+.contacts-hours,
+.service-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 30px;
+  width: 100%;
+}
+
+.contacts-info .dealer-logo-label {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 30px;
+  width: fit-content;
+}
+
+.dealer-logo-label img {
+  width: 55px;
+  height: 45px;
+}
+
+.contacts-container hr {
+  border: 0;
+  border-top: 1px solid var(--pixel-red) !important;
+  opacity: 1 !important;
+}
+
+.quick-link-container hr {
+  border: 0;
+  border-top: 1px solid #c1c1c1 !important;
+  opacity: 1 !important;
+}
+
+.contacts-location {
+  font-size: 22px;
+}
+.contacts-telephone {
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.contacts-telephone i {
+  color: var(--pixel-grey);
+  background-color: var(--pixel-red);
+  border-radius: 30px;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+}
+
+.contacts-icon {
+  color: var(--pixel-red);
+  padding-right: 5px;
+}
+
+.contacts-map {
+  font-size: 18px;
+}
+
+#week-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.week-day {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+}
+
+.week-hours {
+  font-weight: 200;
+}
+.contacts-container {
+  font-size: 24px;
+}
+
+.service-container {
+  width: fit-content;
+}
+.service-title {
+  color: var(--pixel-red);
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.service-items {
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.service-listed-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-media {
+  display: flex;
+  gap: 20px;
+}
+.social-media div {
+  background-color: var(--pixel-red);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: white;
+  font-size: 30px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .contacts-container {
+    padding: var(--tablet-padding);
+    flex-direction: row;
+    gap: 100px;
+  }
+
+  .quick-link-container {
+    padding: var(--tablet-padding);
+    padding-bottom: 100px;
+  }
+  .contacts-hours {
+    gap: 25px;
+  }
+
+  .service-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    padding-bottom: 100px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1920px) {
+  .contact-link-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contacts-container{
+    padding-left: var(--desktop-padding);
+  }
+
+  .quick-link-container{
+     padding-right: var(--desktop-padding);
+  }
+}

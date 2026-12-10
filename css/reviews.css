@@ -1,0 +1,164 @@
+/* Reviews Section */
+.reviews-container {
+  color: var(--pixel-grey);
+  padding: var(--mobile-padding);
+  padding-top: 40px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+.reviews-header {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  gap: 10px;
+  margin: 0 auto 30px;
+}
+
+.reviews-header h3 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Reviews Carousel */
+.reviews-carousel-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+#reviewsCarousel {
+  padding-bottom: 45px;
+}
+
+#reviewsCarousel .carousel-item {
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  width: 100%;
+  background-color: #f4f4f4;
+
+  border-radius: 10px;
+  padding: 25px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+
+.review-stars {
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+.review-stars .bi-star-fill {
+  color: #f5a623;
+}
+
+.review-stars .bi-star {
+  color: #d0d0d0;
+}
+
+.review-text {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.review-author {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.review-date {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Navigation Dots */
+#reviewsCarousel .carousel-indicators {
+  bottom: 0;
+  margin-bottom: 0;
+  align-items: center;
+  gap: 20px;
+}
+
+#reviewsCarousel .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: #bdbdbd;
+  opacity: 1;
+  margin: 0;
+  padding: 0;
+}
+
+#reviewsCarousel .carousel-indicators button.active {
+  background-color: var(--pixel-grey);
+  transform: scale(1.3);
+}
+
+.review-profile {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+  font-size: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-transform: uppercase;
+}
+
+.review-google {
+  width: 25px;
+  height: 25px;
+}
+/* Tablet: 3 Reviews */
+@media (min-width: 1024px) {
+  .reviews-container {
+    padding: var(--tablet-padding);
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .reviews-header h3 {
+    font-size: 40px;
+  }
+
+  .reviews-carousel-wrapper {
+    max-width: 1500px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* Large Desktop: 5 Reviews */
+@media (min-width: 1920px) {
+  .reviews-carousel-wrapper {
+    max-width: 1700px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 50px;
+  }
+}

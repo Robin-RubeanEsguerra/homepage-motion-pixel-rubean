@@ -1,0 +1,132 @@
+.st-container {
+  padding: var(--mobile-padding);
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: white;
+  gap: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.story {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../assets/images/story-img.png");
+  background-position: right 28% center;
+}
+
+.location {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../assets/images/location-img.png");
+}
+.story-dealer-logo {
+  height: 36px;
+  text-align: center;
+}
+
+.dealer-logo-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 30px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.dealer-logo-label span {
+  font-size: 24px;
+}
+
+.story-title {
+  display: block;
+  width: 100%;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.story-paragraph {
+  font-size: 16px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.link-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.link-container span {
+  border-bottom: 1px solid white;
+  width: 60%;
+  font-size: 24px;
+  max-width: 300px;
+  font-weight: 400;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.link-container i {
+  color: #e70033;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .st-container {
+    padding: var(--tablet-padding);
+  }
+  .story .dealer-logo-label {
+    justify-content: flex-end;
+  }
+
+  .story .story-title {
+    text-align: right;
+  }
+
+  .story .story-paragraph {
+    text-align: end;
+  }
+
+  .story .link-container {
+    justify-content: end;
+  }
+
+  .location .dealer-logo-label {
+    justify-content: flex-start;
+  }
+
+  .location .story-title {
+    text-align: left;
+  }
+
+  .location .story-paragraph {
+    text-align: start;
+  }
+
+  .location .link-container {
+    justify-content: start;
+  }
+}
+
+@media (min-width: 1920px) {
+  .st-container {
+    padding: var(--desktop-padding);
+  }
+  .story-paragraph {
+    width: 50%;
+  }
+
+  .story {
+    justify-content: end;
+  }
+
+  .story .story-paragraph {
+    align-self: flex-end;
+    text-align: right;
+  }
+}

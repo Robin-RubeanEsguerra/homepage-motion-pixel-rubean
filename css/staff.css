@@ -1,0 +1,185 @@
+/* Staff Section */
+.meet-staff-container {
+  background-color: var(--pixel-grey);
+  color: white;
+  font-weight: 700;
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.meet-staff-labels {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  gap: 10px;
+}
+
+.meet-staff-labels h3 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.meet-label {
+  background-color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  color: #565656;
+  font-size: 14px;
+  letter-spacing: 2px;
+  width: fit-content;
+}
+
+/* Staff Carousel */
+.staff-carousel-wrapper {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding: 0 45px;
+}
+
+#staffCarousel {
+  padding-bottom: 45px;
+}
+
+#staffCarousel .carousel-item {
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Staff Grid - Default / Mobile: 2 Images */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.staff-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.staff-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.staff-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 200px;
+  max-height: 200px;
+  object-fit: cover;
+}
+
+/* Navigation Arrows */
+#staffCarousel .carousel-control-prev,
+#staffCarousel .carousel-control-next {
+  top: 40%;
+  bottom: auto;
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+  border-radius: 30px;
+  color: var(--pixel-grey);
+  background: #c9c9c9;
+}
+
+#staffCarousel .carousel-control-prev {
+  left: -40px;
+}
+
+#staffCarousel .carousel-control-next {
+  right: -40px;
+}
+
+#staffCarousel .carousel-control-prev i,
+#staffCarousel .carousel-control-next i {
+  font-size: 10px;
+}
+
+#staffCarousel .carousel-indicators {
+  bottom: 0;
+  margin-bottom: 0;
+  align-items: center;
+  gap: 20px;
+}
+
+#staffCarousel .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: #bdbdbd;
+  opacity: 1;
+  margin: 0;
+  padding: 0;
+}
+
+#staffCarousel .carousel-indicators button.active {
+  background-color: #ffffff;
+  transform: scale(1.3);
+}
+
+/* Tablet */
+@media (min-width: 1024px) {
+  .meet-staff-container {
+    display: flex;
+    padding: var(--tablet-padding);
+  }
+
+  .meet-staff-labels-container {
+    display: flex;
+    width: 40%;
+    align-items: center;
+  }
+
+  .meet-staff-labels h3 {
+    font-size: 42px;
+  }
+
+  .staff-carousel-wrapper {
+    width: 60%;
+    max-width: 1500px;
+  }
+
+  .staff-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1920px) {
+  .meet-staff-container {
+    padding-left: var(--desktop-padding);
+    padding-right: var(--desktop-padding);
+  }
+  .staff-carousel-wrapper {
+    max-width: 1700px;
+  }
+
+  .meet-staff-labels h3 {
+    font-size: 42px;
+  }
+
+  .meet-label {
+    padding: 20px 25px;
+    border-radius: 5px;
+    font-size: 20px;
+  }
+
+  .staff-grid {
+    gap: 50px;
+  }
+
+  .staff-image img {
+    max-width: 250px;
+    max-height: 250px;
+  }
+}

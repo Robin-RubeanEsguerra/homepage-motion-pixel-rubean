@@ -20,10 +20,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
@@ -46,7 +42,7 @@
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <nav class="navbar navbar-expand-xxl">
+    <nav class="navbar site-navbar">
       <div class="navbar-container">
         <!-- Mobile Nav button -->
         <div class="navbar-button-container navbar-mobile-btn">
@@ -124,13 +120,21 @@
             <i class="bi bi-house-door-fill"></i>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">AMAZING DEALS</a>
+            <a class="nav-link" href="#featured-vehicles">AMAZING DEALS</a>
           </li>
-          <li class="nav-item"><a class="nav-link" href="#">MOTORCYCLES</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">SERVICE</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">PARTS</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">FINANCING</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">ABOUT US</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#motorcycle-container">MOTORCYCLES</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#promotions">SERVICE</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#parts">PARTS</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#newsletter">FINANCING</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">ABOUT US</a>
+          </li>
         </ul>
       </div>
 
@@ -150,7 +154,7 @@
       </div>
     </nav>
 
-    <div class="hero-landing">
+    <div class="hero-landing" id="home">
       <div class="">
         <div class="hero-tagline-container">
           <div class="hero-tagline">
@@ -200,7 +204,7 @@
     <div class="hero-blank"></div>
 
     <!-- Promotions and Events -->
-    <section class="promotion-events-container">
+    <section class="promotion-events-container" id="promotions">
       <div class="promotion-events">
         <div class="promotion-content">
           <span>VIEW CURRENT PROMOTIONS AND EVENTS </span>
@@ -274,22 +278,20 @@
       </div>
     </section>
 
-    <div class="test-parts-container">
+    <div class="test-parts-container" id="service">
       <div class="stripes test-red">
         TEST RIDE
         <i class="fa-solid fa-motorcycle"></i>
       </div>
-      <div class="stripes parts-accessories">
+      <div class="stripes parts-accessories" id="parts">
         PARTS & ACCESSORIES<i class="fa-solid fa-gears"></i>
       </div>
     </div>
 
-    <!-- Feature carousel -->
-
     <!-- Featured Vehicles -->
-    <section class="featured-vehicles-section">
+    <section class="featured-vehicles-section" id="featured-vehicles">
       <h3>FEATURED VEHICLES</h3>
-      <div class="container">
+      <div class="">
         <div id="featuredMotorcycleCarousel" class="carousel slide">
           <!-- Carousel Indicators -->
           <div
@@ -303,6 +305,256 @@
       </div>
     </section>
 
+    <!-- Staff -->
+    <section class="meet-staff-container">
+      <div class="meet-staff-labels-container">
+        <div class="meet-staff-labels">
+          <h3>Meet Our Team</h3>
+          <span class="meet-label">MEET OUR STAFF</span>
+        </div>
+      </div>
+
+      <div class="staff-carousel-wrapper">
+        <div id="staffCarousel" class="carousel slide">
+          <!-- Navigation dots -->
+          <div class="carousel-indicators" id="staff-carousel-indicators"></div>
+
+          <!-- Staff slides -->
+          <div class="carousel-inner" id="staff-carousel-container"></div>
+
+          <!-- Previous button -->
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#staffCarousel"
+            data-bs-slide="prev"
+            aria-label="Previous staff"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <!-- Next button -->
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#staffCarousel"
+            data-bs-slide="next"
+            aria-label="Next staff"
+          >
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story-location-container">
+      <div class="story st-container" id="about">
+        <div class="dealer-logo-label">
+          <img
+            src="assets/images/logo-white.png"
+            alt="Dealer Logo"
+            class="story-dealer-logo"
+          />
+          <span>DEALER LOGO</span>
+        </div>
+
+        <label class="story-title">TRIUMPH OF ANYTOWN</label>
+
+        <div class="story-paragraph">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat. Duis aute irure dolor in
+          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+          culpa qui officia deserunt mollit anim id est laborum.
+          <br />
+          Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam
+          varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus
+          magna felis sollicitudin mauris. Integer in mauris eu nibh euismod
+          gravida. Duis ac tellus et risus vulputate ,
+        </div>
+
+        <div class="link-container">
+          <span class="">
+            Our Story
+            <i class="bi bi-chevron-right"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="location st-container">
+        <div class="dealer-logo-label">
+          <img
+            src="assets/images/logo-white.png"
+            alt="Dealer Logo"
+            class="story-dealer-logo"
+          />
+          <span>DEALER LOGO</span>
+        </div>
+
+        <label class="story-title">TRIUMPH OF ANYTOWN</label>
+
+        <div class="story-paragraph">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat. Duis aute irure dolor in
+          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+          culpa qui officia deserunt mollit anim id est laborum.
+          <br />
+          Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam
+          varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus
+          magna felis sollicitudin mauris. Integer in mauris eu nibh euismod
+          gravida. Duis ac tellus et risus vulputate ,
+        </div>
+
+        <div class="link-container">
+          <span class="">
+            Locations
+            <i class="bi bi-chevron-right"></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-container">
+      <iframe
+        src="https://www.google.com/maps?q=17979+NE+Glisan+St,+Portland,+OR+97230&output=embed"
+        width="100%"
+        height="400"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </section>
+
+    <!-- Feature Reviews -->
+    <section class="reviews-container">
+      <div class="reviews-header">
+        <h3>FEATURED REVIEWS</h3>
+      </div>
+
+      <div class="reviews-carousel-wrapper">
+        <div id="reviewsCarousel" class="carousel slide">
+          <div
+            class="carousel-indicators"
+            id="reviews-carousel-indicators"
+          ></div>
+
+          <div class="carousel-inner" id="reviews-carousel-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-container" id="newsletter">
+      <label> JOIN OUR NEWSLETTER </label>
+
+      <input class="newsletter-input" placeholder="name@domain.com" />
+
+      <button class="newsletter-btn">SUBMIT</button>
+    </section>
+
+    <!-- Contacts and links -->
+    <section class="contact-link-container">
+      <div class="contacts-container">
+        <!-- Contact Information -->
+        <div class="contacts-info">
+          <div class="dealer-logo-label">
+            <img src="assets/images/logo-white.png" alt="Dealer Logo" />
+            <span>DEALER LOGO</span>
+          </div>
+
+          <div class="contacts-location">
+            17979 Ne Glisan St, <br />Portland, OR 97230
+          </div>
+
+          <div
+            class="contacts-telephone column-gap-2 d-flex align-items-center"
+          >
+            <span>503.000.000</span>
+            <i class="bi bi-telephone-fill contact-telephone"></i>
+          </div>
+
+          <hr />
+
+          <div class="d-flex gap-1 flex-column contacts-map">
+            <div>
+              <i class="bi bi-geo-alt-fill contacts-icon"></i>
+              <span>Map & Hours</span>
+            </div>
+            <div>
+              <i class="bi bi-envelope contacts-icon"></i>
+              <span>Contact Us</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="contacts-hours">
+          <div>SALES HOURS</div>
+
+          <div class="week-list" id="sales-week-list"></div>
+
+          <div>SERVICE HOURS</div>
+
+          <div class="week-list" id="service-week-list"></div>
+        </div>
+      </div>
+
+      <div class="quick-link-container">
+        <div id="services-list" class="service-container"></div>
+
+        <hr />
+
+        <div class="social-media">
+          <div><i class="fa-brands fa-facebook-f"></i></div>
+          <div>
+            <i class="bi bi-youtube"></i>
+          </div>
+          <div>
+            <i class="bi bi-instagram"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer-container">
+      <div class="footer-details">
+        <div class="text-center">
+          ©2025. Triumph of Anytown. All Rights Reserved. (503) 000-000
+        </div>
+        <div class="pixel-logo-img-container">
+          <img src="assets/images/pixel-motion-logo.png" />
+        </div>
+
+        <div class="privacy">
+          <span>Privacy</span>
+          <span class="color-maroon">|</span>
+          <span>Site Map</span>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <div class="text-center">
+          While great effort is made to ensure the accuracy of the information
+          on this site, errors can occur. Please verify all pricing information
+          with a customer service representative. This is easily done by calling
+          us or visiting us at the dealership.
+        </div>
+      </div>
+    </section>
+
+    <script src="js/week.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/staff.js"></script>
+    <script src="js/reviews.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>

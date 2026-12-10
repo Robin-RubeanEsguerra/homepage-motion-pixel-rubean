@@ -1,16 +1,117 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-  // Navbar active state
+  // Navbar links - close mobile menu on click
   const navItems = document.querySelectorAll(".navbar-nav .nav-item");
+  const navCollapse = document.getElementById("navbarNav");
 
   navItems.forEach((item) => {
-    item.addEventListener("click", (event) => {
-      event.preventDefault();
-
-      navItems.forEach((nav) => nav.classList.remove("active"));
-
-      item.classList.add("active");
+    item.addEventListener("click", () => {
+      if (navCollapse) {
+        navCollapse.classList.remove("show");
+      }
     });
+  });
+
+  // Scroll to top for HOME items (they have no link)
+  document
+    .querySelectorAll(".home-text, .home-icon")
+    .forEach((el) =>
+      el.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      ),
+    );
+
+  // Scrollspy - highlight the nav item for the section in view
+  const spySections = [
+    "home",
+    "motorcycle-container",
+    "promotions",
+    "parts",
+    "featured-vehicles",
+    "about",
+    "newsletter",
+  ];
+
+  const spyOffset = 180;
+  let spyTicking = false;
+
+  function spyElementsFor(id) {
+    if (id === "home") {
+      return [
+        document.querySelector(".home-text"),
+        document.querySelector(".home-icon"),
+      ].filter(Boolean);
+    }
+
+    const link = document.querySelector(`.navbar-nav .nav-link[href="#${id}"]`);
+
+    const item = link ? link.closest(".nav-item") : null;
+    return item ? [item] : [];
+  }
+
+  function setActiveSpy(id) {
+    navItems.forEach((nav) => nav.classList.remove("active"));
+    spyElementsFor(id).forEach((el) => el.classList.add("active"));
+  }
+
+  function updateScrollSpy() {
+    spyTicking = false;
+
+    let current = null;
+
+    // Prefer the section whose vertical span contains the offset line
+    for (const id of spySections) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= spyOffset && rect.bottom >= spyOffset) {
+        current = id;
+        break;
+      }
+    }
+
+    // Fallback: nearest section starting above the line
+    // (covers gaps between sections)
+    if (!current) {
+      let bestTop = -Infinity;
+
+      spySections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        const top = el.getBoundingClientRect().top;
+        if (top <= spyOffset && top > bestTop) {
+          bestTop = top;
+          current = id;
+        }
+      });
+    }
+
+    setActiveSpy(current || "home");
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!spyTicking) {
+      spyTicking = true;
+      requestAnimationFrame(updateScrollSpy);
+    }
+  });
+
+  updateScrollSpy();
+
+  // Hide top navbar bar on scroll (hysteresis prevents
+  // flicker from scroll-position adjustments near the threshold)
+  const navbar = document.querySelector(".navbar");
+  let navbarHidden = false;
+
+  window.addEventListener("scroll", () => {
+    if (!navbarHidden && window.scrollY > 200) {
+      navbarHidden = true;
+      navbar.classList.add("navbar-scrolled");
+    } else if (navbarHidden && window.scrollY < 50) {
+      navbarHidden = false;
+      navbar.classList.remove("navbar-scrolled");
+    }
   });
 
   // Motorcycle Categories
@@ -77,28 +178,26 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       name: "New 2024 Triumph STREET TRIPLE R",
-      image: "assets/images/featured-vehicles/bike-1.png",
+      image: "assets/images/featured-vehicles/bike-4.png",
       price: "$9,695",
       stock: "TCR277",
     },
-     {
+    {
       name: "New 2024 Triumph STREET TRIPLE R",
-      image: "assets/images/featured-vehicles/bike-3.png",
+      image: "assets/images/featured-vehicles/bike-2.png",
       price: "$8,695",
       stock: "TCR270",
     },
   ];
 
   const featuredContainer = document.getElementById(
-    "featured-motorcycle-container"
+    "featured-motorcycle-container",
   );
 
-  const carouselElement = document.getElementById(
-    "featuredMotorcycleCarousel"
-  );
+  const carouselElement = document.getElementById("featuredMotorcycleCarousel");
 
   const indicatorsContainer = document.getElementById(
-    "featured-motorcycle-indicators"
+    "featured-motorcycle-indicators",
   );
 
   if (!featuredContainer || !carouselElement || !indicatorsContainer) {
@@ -122,15 +221,8 @@ document.addEventListener("DOMContentLoaded", () => {
     featuredContainer.innerHTML = "";
     indicatorsContainer.innerHTML = "";
 
-    for (
-      let i = 0;
-      i < motorcycleFeatureList.length;
-      i += itemsPerSlide
-    ) {
-      const slideItems = motorcycleFeatureList.slice(
-        i,
-        i + itemsPerSlide
-      );
+    for (let i = 0; i < motorcycleFeatureList.length; i += itemsPerSlide) {
+      const slideItems = motorcycleFeatureList.slice(i, i + itemsPerSlide);
 
       const slideIndex = Math.floor(i / itemsPerSlide);
 
@@ -158,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
                    </button></p>
                   </div>
                 </div>
-              `
+              `,
             )
             .join("")}
         </div>
@@ -170,10 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const indicator = document.createElement("button");
 
       indicator.type = "button";
-      indicator.setAttribute(
-        "data-bs-target",
-        "#featuredMotorcycleCarousel"
-      );
+      indicator.setAttribute("data-bs-target", "#featuredMotorcycleCarousel");
       indicator.setAttribute("data-bs-slide-to", slideIndex);
       indicator.setAttribute("aria-label", `Slide ${slideIndex + 1}`);
 
@@ -208,4 +297,12 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMotorcycleCarousel();
     }, 150);
   });
+
+  const map = L.map("map").setView([15.486, 120.973], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+  }).addTo(map);
+
+  L.marker([15.486, 120.973]).addTo(map).bindPopup("My Location").openPopup();
 });
